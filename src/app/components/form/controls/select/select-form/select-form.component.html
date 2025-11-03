@@ -1,0 +1,39 @@
+<div class="select-component w-100" (blur)="this.onTouched()">
+  @if(this.label()) {
+    <label class="d-block mb-5">{{label()}}</label>
+  }
+  <div class="select-container d-flex a-center px-10 p-relative" [class.j-between]="this.icon()" (click)="onOpen()">
+    @if(this.selectValueText() != null)
+    {
+      <span>{{this.selectValueText()}}</span>
+    }
+    @else if (this.selectValueText() == null && this.placeholder() != null) {
+      <span class="placeholder t-placeholder">{{this.placeholder()}}</span>
+    }
+    @if(icon() != null) {
+      <span class="icon mr-5 icon-input">{{icon()}}</span>
+    }
+
+    <div class="select-items-container p-absolute d-flex fd-column g-5 p-10" (click)="$event.stopPropagation()" [class.open]="isOpen()">
+      @if(this.withSearch())
+      {
+        <input-component placeholder="Buscar..." [(value)]="this.textFilter"/>
+      }
+      <div class="items-container d-flex fd-column g-5">
+        @for (item of getOptions(); track $index) {
+          <div class="select-item d-flex a-center px-10" [class.item-active]="this.control().value  == item.value" (click)="this.writeValue(item.value)">
+            {{item.text}}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  @if(this.helperText() != null) {
+    <span class="input-hint">{{helperText()}}</span>
+  }
+  @if (control().invalid && !this.isOpen() && (control().dirty || control().touched)) {
+    @if(control().hasError('required') == true) {
+      <span class="input-hint error">El campo es obligatorio</span>
+    }
+  }
+</div>

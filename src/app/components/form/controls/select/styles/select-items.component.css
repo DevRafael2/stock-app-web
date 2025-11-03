@@ -1,0 +1,64 @@
+.select-items-container {
+  top: calc(100% + 4px);
+  left: 0; right: 0;
+
+  /* estilo dropdown */
+  background: white;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+
+  /* estado cerrado (visible pero no interactivo) */
+  opacity: 0;
+  transform: translateY(-6px) scale(.98);
+  max-height: 0;
+  overflow: hidden;
+  overflow-x: visible;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2;
+
+  transition:
+    opacity .18s ease,
+    transform .18s ease,
+    max-height .18s ease,
+    visibility 0s linear .18s; /* se oculta al final */
+}
+
+.select-items-container.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  max-height: 250px;            /* suficiente para el contenido */
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity .18s ease,
+    transform .18s ease,
+    max-height .18s ease,
+    visibility 0s;             /* visible de inmediato */
+}
+
+.select-item {
+  border-radius: 8px;
+  min-height: 35px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease
+  ;
+}
+
+.select-item:hover, .item-active {
+  color: white;
+  background-color: var(--primary-color);
+}
+
+.items-container {
+  overflow-y: auto;
+}
+
+:host.drop-up .select-items-container {
+  top: auto;
+  bottom: 100%;
+  margin-bottom: 4px;
+}
