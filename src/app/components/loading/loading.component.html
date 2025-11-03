@@ -1,0 +1,9 @@
+@if(loadingHostService.show() == true) {
+  <div class="overlay"></div>
+  <div class="loader-container p-fixed d-flex a-center j-center fd-column g-25">
+    <div class="loader"></div>
+    @if(loadingHostService.message() != null) {
+      <span class="text-loading fw-600">{{loadingHostService.message()}}</span>
+    }
+  </div>
+}
