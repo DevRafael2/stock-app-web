@@ -1,0 +1,41 @@
+.side-panel-component {
+  min-height:100vh;
+}
+
+.side-left-panel {
+  box-shadow: 0px 1px 16px #d3d3d3;
+  border-radius: 15px;
+  margin: 10px;
+  padding: 8px;
+  z-index: 5;
+}
+
+.side-right-panel {
+  max-height: calc(100dvh - 23px);
+  overflow: hidden;
+}
+
+.logo-login {
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.nav-bar {
+  top: 0;
+}
+
+.content-pages {
+  overflow: hidden;
+  overflow-y:auto;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 80px);
+  min-height: calc(100dvh - 80px);
+  padding-bottom: 20px;
+  padding-top: 10px;
+}
+
+.headquarter-select {
+  min-width: 250px;
+}

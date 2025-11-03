@@ -1,0 +1,75 @@
+<div class="side-panel-component w-100 d-flex">
+  <div class="side-left-panel p-relative d-flex">
+    <div left-content class="left-content d-flex a-center w-100 fd-column p-relative g-20">
+
+      <!-- Logo -->
+      <img src="box.svg" class="logo-login d-block">
+
+      <div class="items-container d-flex fd-column g-10">
+
+        <!-- Items -->
+         @for (item of menu(); track $index) {
+          <div class="item-side-bar d-flex cursor-pointer p-relative"
+          [routerLink]="[item.route]"
+          (click)="this.moduleActive.set(item.name)"
+          routerLinkActive="item-active"
+          (mouseenter)="hover$.next($index)"
+          (mouseleave)="hover$.next(null)">
+
+          <!-- Contenido del item -->
+            <span class="icon as-center">{{item.iconKey}}</span>
+
+              <!-- Tooltip sencillo -->
+              @if(hoveredItemIndex() === $index) {
+                <div class="tooltip-basic">
+                  {{item.name}}
+                </div>
+              }
+          </div>
+         }
+        <!-- End items -->
+
+      </div>
+
+      <!-- Logout botón -->
+      <div class="item-side-bar d-flex cursor-pointer p-relative item-active mb-5"
+      (click)="this.showCloseAlert.set(true)"
+      (mouseenter)="hover$.next(999)"
+      (mouseleave)="hover$.next(null)">
+        <span class="icon as-center">logout</span>
+        @if(this.hoveredItemIndex() === 999) {
+          <div class="tooltip-basic">
+             Cerrar sesión
+          </div>
+        }
+      </div>
+      <!-- End logout -->
+    </div>
+  </div>
+  <div class="side-right-panel w-100 pt-20 pl-10">
+    <!-- Nav bar HORIZONTAL -->
+    <nav class="nav-bar d-flex j-between fd-row mr-20 pb-20">
+      <h2 class="m-2 fw-400">{{this.moduleActive()}}</h2>
+    </nav>
+    <!-- Aqui va el router-outlet PAGES -->
+     <div class="content-pages pr-20">
+       <ng-content select="[right-content]"></ng-content>
+     </div>
+  </div>
+</div>
+
+<!-- DIALOG: Cerrar sesión -->
+<dialog-component [(show)]="this.showCloseAlert">
+  <div header-card class="as-start">
+    <h3 class="mt-10 mb-2">Cerrar sesión</h3>
+  </div>
+
+  <div body-card>
+    ¿Seguro desea cerrar sesión?
+  </div>
+
+  <div footer-card class="d-flex g-10">
+    <button (click)="this.showCloseAlert.set(false)">Cancelar</button>
+    <button class="btn-primary" (click)="logout()">Aceptar</button>
+  </div>
+</dialog-component>

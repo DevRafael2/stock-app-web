@@ -1,0 +1,19 @@
+.sub-items-container {
+  overflow-x: visible;
+  overflow: visible;
+}
+.sub-item {
+  padding: 7.5px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  border-radius: 10px;
+}
+
+.sub-item:hover span {
+  color: white;
+}
+
+.sub-item:hover {
+  background-color: var(--primary-color);
+  box-shadow: 0px 0px 8px #ff000086;
+  color: white;
+}
