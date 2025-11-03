@@ -1,0 +1,10 @@
+<div class="d-flex g-20 a-center j-center">
+  <button class="btn-icon" (click)="this.changeAmount(-1)">
+    <span class="icon">remove</span>
+  </button>
+  <span>{{this.amount()}}</span>
+  <button class="btn-icon btn-primary" (click)="this.changeAmount(1)">
+    <span class="icon">add</span>
+  </button>
+</div>
+
