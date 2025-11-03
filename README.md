@@ -1,59 +1,32 @@
-# StockAppWeb
+# Stock App Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.3.
+Proyecto generado con **Angular CLI** versión **20.1.3**.
 
-## Development server
+## 🚀 Instalación
 
-To start a local development server, run:
+1. Clone o descargue este repositorio.
+2. Instale las dependencias necesarias ejecutando:
 
-```bash
-ng serve
-```
+   ```bash
+   npm install
+   ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Para correr el proyecto en desarrollo:
 
-## Code scaffolding
+   ```bash
+   ng serve -o
+   ```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+   Esto abrirá automáticamente la aplicación en su navegador.
 
-```bash
-ng generate component component-name
-```
+## 🧱 Arquitectura y Patrones Utilizados
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Este proyecto hace uso de buenas prácticas y patrones reconocidos en el desarrollo de software, tales como:
 
-```bash
-ng generate --help
-```
+- **CQRS (Command Query Responsibility Segregation)**
+- **Repositorio**
+- **Observador**
+- **Clean Code**
+- **Clean Architecture**
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Estos patrones permiten mantener una estructura escalable, mantenible y fácil de extender conforme el proyecto crezca.
