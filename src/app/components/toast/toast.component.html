@@ -1,0 +1,5 @@
+<div class="toast-container">
+  @for (toast of toastHostService.queueMessages(); track $index) {
+    <toast-message class="toast" [class]="toast.type" [toastMessage]="toast"></toast-message>
+  }
+</div>
