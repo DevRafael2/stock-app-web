@@ -33,7 +33,6 @@ export class StockHistoryComponent extends BaseGetComponent<StockHistoryProductR
 
 
   ngOnInit(): void {
-    console.log(this.initRefresh())
     if(this.initRefresh() == true)
       this._onRefresh.next(this.queryParams())
   }
