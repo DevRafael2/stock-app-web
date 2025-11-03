@@ -1,0 +1,36 @@
+<section class="container-login p-relative">
+  <div class="login-card">
+    <div class="d-flex g-10 cursor-pointer as-start" [routerLink]="['/']" style="view-transition-name: app-content;">
+      <img src="box.svg" class="logo-login ">
+      <div class="app-text d-flex fd-column as-end mb-5">
+        <span class="fw-600">Stock <span class="t-primary fw-600">App</span></span>
+        <span class="text-xs">App de inventario</span>
+      </div>
+    </div>
+    <h2>Iniciar sesión</h2>
+
+    <form class="d-flex fd-column" [formGroup]="form" (submit)="handleBasicSignIn()" novalidate>
+      <input-form-component
+        [isRequired]="true"
+        [minLength]="4"
+        [maxLength]="100"
+        [control]="form.controls.email"
+        icon="email"
+        placeholder="Ej: user@gmail.com"
+        label="Correo"/>
+      <input-form-component
+        [isRequired]="true"
+        [minLength]="4"
+        [maxLength]="15"
+        [control]="form.controls.password"
+        class="mt-15"
+        icon="lock"
+        placeholder="*******"
+        type="password"
+        label="Contraseña"/>
+
+      <button type="submit" [disabled]="!this.form.valid" class="mt-25 btn-primary">Entrar</button>
+    </form>
+
+  </div>
+</section>
