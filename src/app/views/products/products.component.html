@@ -1,14 +1,10 @@
+<!-- COMPONENTE DE TABLA DE PRODUCTOS -->
 <table-component class="my-20"
   [canAdd]="false"
   [canEdit]="true"
   [canDelete]="false"
   [withExportButton]="false"
-  (onUpdateItem)="
-    historyComponent.data.set([]);
-    historyComponent.setProductId($event.id);
-    historyComponent._onRefresh.next(historyComponent.queryParams());
-    showDialogHistory.set(true)"
-
+  (onUpdateItem)="onRegisterNewStock($event.id)"
   (onRefresh)="this._onRefresh.next(this.queryParams())"
   [countItems]="this.countData()"
   (onDeleteItem)="this.onDelete($event)"
@@ -27,12 +23,21 @@
   <stock-history-view-component [initRefresh]="false" #historyComponent body-card />
 </dialog-component>
 
+<!-- TEMPLATE PARA AGREGAR BOTONES ADICIONALES A LAS ACCIONES DE LA TABLA -->
 <ng-template #buttonHistory let-item>
   <button class="btn-icon btn-primary" (click)="
   historyComponent.data.set([]);
     historyComponent.setProductId(item.id);
     historyComponent._onRefresh.next(historyComponent.queryParams());
     showDialogHistory.set(true)">
-    <span class="icon">compare_arrows</span>
+    <span class="icon">list_alt</span>
   </button>
 </ng-template>
+
+<!-- DIALOG PARA REALIZAR MOVIMIENTOS DE STOCK -->
+<dialog-component [(show)]="this.showChangeStock" #dialogChangeStock>
+  <h3 class="mt-5 mr-15" header-card>Realizar movimiento {{getNameProduct()}}</h3>
+  <change-stock-component [amount]="this.amount()" (amountChange)="this.changeAmount($event)" body-card/>
+
+  <button [disabled]="this.amount() == 0" (click)="registerNewStock()" footer-card>Guardar</button>
+</dialog-component>
