@@ -1,0 +1,123 @@
+<div class="card-15 pt-10">
+  <!-- HEADER: Paginador -->
+   <div class="d-flex j-between a-center">
+
+    <div class="pl-20 d-flex a-center g-10">
+      <button class="btn-icon btn-primary" (click)="onRefresh.emit()">
+        <span class="icon">refresh</span>
+      </button>
+      @if(this.canAdd()) {
+        <button class="btn-icon btn-primary" (click)="onAdd.emit()">
+          <span class="icon">add</span>
+        </button>
+      }
+      @if (this.withExportButton()) {
+        <button class="btn-icon btn-primary">
+         <span class="icon">cloud_download</span>
+        </button>
+      }
+      @if(this.withTotalInfo()){
+        <span class="js-start">Total de registros: {{this.countItems()}}</span>
+      }
+    </div>
+
+     <div class="pagination d-flex j-end a-center pb-10 mr-10">
+
+       <button class="btn-icon bg-transparent" (click)="changePageBtn(-1)">
+         <span class="icon">chevron_left</span>
+       </button>
+
+       <span>Pag</span>
+       <select-component
+         [value]="this.page()"
+         (valueChange)="this.changePage.emit($event)"
+         [options]="this.pages()"
+         [withSearch]="false"/>
+
+         <span>Tamaño</span>
+       <select-component
+         [value]="this.size()"
+         (valueChange)="this.changeSizePage.emit($event)"
+         [options]="this.defaultSizes()"
+         [withSearch]="false"/>
+
+
+       <button class="btn-icon bg-transparent" (click)="changePageBtn(1)">
+         <span class="icon">chevron_right</span>
+       </button>
+     </div>
+   </div>
+
+
+  <table>
+    <thead>
+      <tr>
+        @if (this.canDelete() || this.canEdit()) {
+          <th>Acciones</th>
+        }
+        @for (col of this.columns(); track $index) {
+          <th>{{col.name}}</th>
+        }
+      </tr>
+      @if(this.isLoading()) {
+        <tr>
+          <td colspan="999"style="padding: 0;">
+            <div class="loader"></div>
+          </td>
+        </tr>
+      }
+    </thead>
+    <tbody>
+      @for (item of this.data(); track $index) {
+        <tr>
+          @if (this.canDelete() || this.canEdit()) {
+            <td data-label="Acciones">
+            <div class="d-flex g-10">
+              @if(this.canEdit()) {
+                <button class="btn-icon" (click)="onUpdateItem.emit(item)">
+                  <span class="icon">edit</span>
+                </button>
+              }
+              @if(this.canDelete()) {
+                <button class="btn-icon btn-primary" (click)="onClickDelete(item)">
+                  <span class="icon">delete</span>
+                </button>
+              }
+              @if(this.templateOtherButtons()) {
+                <ng-container *ngTemplateOutlet="templateOtherButtons(); context: { $implicit: item }"/>
+              }
+            </div>
+          </td>
+          }
+
+          @for (col of this.columns(); track $index) {
+            <td [attr.data-label]="col.properyBind">{{item[col.properyBind]}}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+
+
+
+</div>
+
+
+
+
+
+<!-- MODAL: Alerta de eliminación de item -->
+<dialog-component [(show)]="this.showDeleteAlert" [withButtonClose]="false">
+  <div header-card class="as-start">
+    <h3 class="mt-10 mb-2">Eliminar item</h3>
+  </div>
+
+  <div body-card>
+    {{getItemName()}}
+  </div>
+
+  <div footer-card class="d-flex g-10">
+    <button (click)="this.showDeleteAlert.set(false)">Cancelar</button>
+    <button class="btn-primary" (click)="this.onConfirmDelete()">Aceptar</button>
+  </div>
+</dialog-component>

@@ -1,0 +1,81 @@
+/* Estilo base de la tabla */
+table {
+  width: 100%;
+  border-collapse: separate; /* Para permitir bordes redondeados */
+  border-spacing: 0;
+  background-color: #fff;
+  font-family: sans-serif;
+  border-radius: 8px; /* Bordes redondeados */
+  overflow: hidden; /* Para que las esquinas afecten el contenido */
+  /* border: 0.1px solid #0000002a */
+}
+
+td {
+  padding: 8px 15px;
+  text-align: left;
+}
+
+th {
+  padding: 12px 15px;
+  text-align: left;
+  color: #555555;
+}
+
+thead {
+  background-color: #fcf9ff;
+  color: #333;
+  font-weight: bold;
+}
+
+tr {
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Efecto hover */
+tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* --- Modo tarjeta para pantallas pequeñas --- */
+@media screen and (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  table {
+    box-shadow: none;
+  }
+
+  thead {
+    display: none; /* Ocultar cabecera en modo tarjeta */
+  }
+
+  tr {
+    background: #fff;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+  }
+
+  td {
+    border: none;
+    padding: 8px 0;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    font-weight: bold;
+    color: #555;
+  }
+}
