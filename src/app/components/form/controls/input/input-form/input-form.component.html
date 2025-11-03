@@ -1,0 +1,31 @@
+<div class="input-component">
+  <label class="mb-5" [htmlFor]="input">{{label()}}</label>
+  <div class="input-container">
+    <input #input
+    [formControl]="control()"
+    (blur)="onTouched()"
+    [attr.type]="type()"
+    [attr.placeholder]="placeholder()"
+    style="background:transparent;" />
+    @if(icon() != null) {
+      <span class="icon mr-5 icon-input">{{icon()}}</span>
+    }
+  </div>
+  @if (control().invalid && (control().dirty || control().touched)) {
+    @if(control().hasError('required') == true) {
+      <span class="input-hint error">El campo es obligatorio</span>
+    }
+    @if(control().hasError('minlength') == true) {
+      <span class="input-hint error">El campo debe tener mínimo {{control().getError('minlength').requiredLength }} caracteres</span>
+    }
+    @if(control().hasError('maxlength') == true) {
+      <span class="input-hint error">El campo debe tener máximo {{control().getError('maxlength').requiredLength }} caracteres</span>
+    }
+    @if(control().hasError('min') == true) {
+      <span class="input-hint error">El campo no puede tener un valor menor a {{control().getError('min').min }}</span>
+    }
+    @if(control().hasError('max') == true) {
+      <span class="input-hint error">El campo no puede tener un valor mayor a {{control().getError('max').max }}</span>
+    }
+  }
+</div>

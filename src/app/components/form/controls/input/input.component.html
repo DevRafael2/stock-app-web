@@ -1,0 +1,17 @@
+<div class="input-component">
+  @if (label()) {
+    <label class="d-block mb-5">{{label()}}</label>
+  }
+  <div class="input-container">
+    <input #input
+    [value]="value()"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+    [attr.type]="type()"
+    [attr.placeholder]="placeholder()"
+    style="background:transparent;" />
+    @if(icon() != null) {
+      <span class="icon mr-5 icon-input">{{icon()}}</span>
+    }
+  </div>
+</div>

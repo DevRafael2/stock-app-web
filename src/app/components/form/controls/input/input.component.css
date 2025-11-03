@@ -1,0 +1,51 @@
+input, input:focus {
+  outline: none;
+  border: none;
+  width: 100%;
+  height: 100%;
+  padding: 12px 8px;
+  box-sizing: border-box;
+}
+
+.input-component {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-container {
+  border-radius: 8px;
+  border: 0.3px solid #d4d4d4;
+  transition: box-shadow 0.3s ease-in-out;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  background-color: #f8f6ff;
+}
+
+.input-container:focus-within {
+  box-shadow: 1px 1px 6.5px #d4d4d4;
+}
+
+.mr-5 {
+  margin-right: 5px;
+}
+
+.icon-input {
+  color: #464646;
+}
+
+.input-hint {
+  font-size: 0.75rem;         /* Pequeño para no robar protagonismo */
+  color: #6b7280;             /* Gris suave (tailwind gray-500) */
+  margin-top: 4px;            /* Separación del input */
+  line-height: 1.2;           /* Compacto pero legible */
+}
+
+/* Variación para estado de error */
+.input-hint.error {
+  color: #dc2626;             /* Rojo (tailwind red-600) */
+  font-weight: 500;
+}
