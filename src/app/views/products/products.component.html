@@ -1,0 +1,38 @@
+<table-component class="my-20"
+  [canAdd]="false"
+  [canEdit]="true"
+  [canDelete]="false"
+  [withExportButton]="false"
+  (onUpdateItem)="
+    historyComponent.data.set([]);
+    historyComponent.setProductId($event.id);
+    historyComponent._onRefresh.next(historyComponent.queryParams());
+    showDialogHistory.set(true)"
+
+  (onRefresh)="this._onRefresh.next(this.queryParams())"
+  [countItems]="this.countData()"
+  (onDeleteItem)="this.onDelete($event)"
+  [isLoading]="this.isLoadingData()"
+  [page]="this.queryParams().currentPage!"
+  (changePage)="this.updatePage($event)"
+  (changeSizePage)="this.updatePageSize($event)"
+  [pages]="this.pages()"
+  [columns]="this.columns()"
+  [templateOtherButtons]="buttonHistory"
+  [data]="this.data()" />
+
+<!-- INICIO DE DIALOG DE HISTORIAL DE PRODUCTO -->
+<dialog-component [fullSize]="false" [(show)]="this.showDialogHistory">
+  <h2 class="mt-5" header-card>Historial de producto</h2>
+  <stock-history-view-component [initRefresh]="false" #historyComponent body-card />
+</dialog-component>
+
+<ng-template #buttonHistory let-item>
+  <button class="btn-icon btn-primary" (click)="
+  historyComponent.data.set([]);
+    historyComponent.setProductId(item.id);
+    historyComponent._onRefresh.next(historyComponent.queryParams());
+    showDialogHistory.set(true)">
+    <span class="icon">compare_arrows</span>
+  </button>
+</ng-template>
