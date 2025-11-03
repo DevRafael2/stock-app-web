@@ -1,0 +1,45 @@
+:root {
+  --primary-color: #FC2800;
+  --white: #fff;
+}
+
+
+.cursor-default     { cursor: default; }
+.cursor-pointer     { cursor: pointer; }
+.cursor-wait        { cursor: wait; }
+.cursor-text        { cursor: text; }
+.cursor-move        { cursor: move; }
+.cursor-help        { cursor: help; }
+.cursor-not-allowed { cursor: not-allowed; }
+.cursor-crosshair   { cursor: crosshair; }
+.cursor-grab        { cursor: grab; }
+.cursor-grabbing    { cursor: grabbing; }
+.cursor-progress    { cursor: progress; }
+.cursor-cell        { cursor: cell; }
+.cursor-zoom-in     { cursor: zoom-in; }
+.cursor-zoom-out    { cursor: zoom-out; }
+.cursor-none        { cursor: none; }
+
+.w-auto {
+  width: auto;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+.bg-transparent {
+  background-color: transparent;
+}
+
+
+.card-15 {
+  box-shadow: 0px 7px 18px #e3e3e3;
+  background-color: #fff;
+  border-radius: 15px;
+}
