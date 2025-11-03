@@ -1,0 +1,61 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap');
+
+.icon {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;  /* Preferred icon size */
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.t-primary {
+  color: var(--primary-color);
+}
+
+.t-white {
+  color: white;
+}
+
+.t-black {
+  color: black;
+}
+
+.t-placeholder {
+  color: #757575;
+}
+
+.fw-100 { font-weight: 100; }
+.fw-200 { font-weight: 200; }
+.fw-300 { font-weight: 300; }
+.fw-400 { font-weight: 400; }
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.fw-800 { font-weight: 800; }
+.fw-900 { font-weight: 900; }
+
+
+.text-xxl   { font-size: 48px; }  /* Super título */
+.text-xl    { font-size: 36px; }  /* Título grande */
+.text-lg    { font-size: 24px; }  /* Título medio */
+.text-md    { font-size: 18px; }  /* Subtítulo / cuerpo destacado */
+.text-base  { font-size: 16px; }  /* Texto base (normal) */
+.text-sm    { font-size: 14px; }  /* Texto reducido */
+.text-xs    { font-size: 12px; }  /* Texto pequeño */
+.text-xxs   { font-size: 10px; }  /* Muy pequeño (etiquetas, detalles) */

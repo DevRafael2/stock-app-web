@@ -1,0 +1,73 @@
+.d-block      { display: block; }
+.d-inline     { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-flex       { display: flex; }
+.d-inline-flex { display: inline-flex; }
+.d-grid       { display: grid; }
+.d-inline-grid { display: inline-grid; }
+.d-table      { display: table; }
+.d-table-cell { display: table-cell; }
+.d-none       { display: none; }
+.d-contents   { display: contents; }
+.d-list-item  { display: list-item; }
+.d-flow-root  { display: flow-root; }
+
+.j-start       { justify-content: flex-start; }
+.j-end         { justify-content: flex-end; }
+.j-center      { justify-content: center; }
+.j-between     { justify-content: space-between; }
+.j-around      { justify-content: space-around; }
+.j-evenly      { justify-content: space-evenly; }
+
+.a-start     { align-items: flex-start; }
+.a-end       { align-items: flex-end; }
+.a-center    { align-items: center; }
+.a-baseline  { align-items: baseline; }
+.a-stretch   { align-items: stretch; }
+
+.ac-start     { align-content: flex-start; }
+.ac-end       { align-content: flex-end; }
+.ac-center    { align-content: center; }
+.ac-between   { align-content: space-between; }
+.ac-around    { align-content: space-around; }
+.ac-evenly    { align-content: space-evenly; }
+.ac-stretch   { align-content: stretch; }
+
+.as-auto      { align-self: auto; }
+.as-start     { align-self: flex-start; }
+.as-end       { align-self: flex-end; }
+.as-center    { align-self: center; }
+.as-baseline  { align-self: baseline; }
+.as-stretch   { align-self: stretch; }
+
+.js-auto     { justify-self: auto; }
+.js-start    { justify-self: start; }
+.js-end      { justify-self: end; }
+.js-center   { justify-self: center; }
+.js-stretch  { justify-self: stretch; }
+
+.p-static    { position: static; }
+.p-relative  { position: relative; }
+.p-absolute  { position: absolute; }
+.p-fixed     { position: fixed; }
+.p-sticky    { position: sticky; }
+
+.g-2   { gap: 2px; }
+.g-5   { gap: 5px; }
+.g-10  { gap: 10px; }
+.g-15  { gap: 15px; }
+.g-20  { gap: 20px; }
+.g-25  { gap: 25px; }
+.g-30  { gap: 30px; }
+.g-35  { gap: 35px; }
+.g-40  { gap: 40px; }
+.g-45  { gap: 45px; }
+.g-50  { gap: 50px; }
+
+.fd-row         { flex-direction: row; }
+.fd-row-reverse { flex-direction: row-reverse; }
+.fd-column      { flex-direction: column; }
+.fd-column-reverse { flex-direction: column-reverse; }
+
+.bsz-border { box-sizing: border-box; }
+.bsz-content { box-sizing: content-box; }

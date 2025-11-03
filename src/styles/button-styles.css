@@ -1,0 +1,64 @@
+button {
+  width: 100%;
+  border: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 40px;
+  transition: transform 0.3s ease;
+}
+
+button:disabled {
+  background-color: #d6d6d6;
+  color: #858585;
+  cursor:auto;
+}
+
+button:hover {
+  transform: scale(1.01);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.btn-info {
+  background-color: rgb(0, 149, 255);
+  color: white;
+}
+
+.btn-icon {
+  min-height: fit-content;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-md {
+  width: 40px;
+  height: 40px;
+}
+
+.btn-icon > span {
+  font-size: 1.2rem;
+}
+
+.btn {
+  width: 100%;
+  border: none;
+  max-height: 40px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  font-weight: 600;
+}
+
+.btn:hover {
+  transform: scale(1.01);
+}
