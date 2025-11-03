@@ -19,7 +19,7 @@ export function alertInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn)
     catchError((error => {
       if (alertBadRequest && error.status === 400) {
         toastService.addToastMessage({
-          message: error.error.errors[0] ?? 'Ocurrió un error en la petición',
+          message: error.error.message ?? 'Ocurrió un error en la petición',
           type: 'info',
           time:4000
         });
@@ -33,7 +33,7 @@ export function alertInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn)
       }
       else if(error.status === 401) {
         toastService.addToastMessage({
-          message: 'Usuario no autenticado, inicie sesión en la aplicación por favor',
+          message: error.error.message ?? 'Usuario no autenticado, inicie sesión en la aplicación por favor',
           type: 'error',
           time:4000
         });
