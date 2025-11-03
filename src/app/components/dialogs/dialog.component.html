@@ -1,0 +1,26 @@
+<div class="overlay" [class.d-block]="show()" [class.d-none]="!show()"></div>
+
+<!-- Componente de dialogo -->
+<div class="dialog-component p-fixed fd-column bsz-border g-20"
+     [class.d-flex]="show()" [class.d-none]="!show()" [class.w-content]="!fullSize()" [class.w-full]="fullSize()">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="d-flex j-between  a-start">
+      <ng-content select="[header-card]"></ng-content>
+      @if(this.withButtonClose()) {
+        <button class="btn-close w-auto d-flex a-center j-center" (click)="onClose()">
+          <span class="icon">close</span>
+        </button>
+      }
+    </div>
+  </div>
+  <!-- Body -->
+  <div class="content-card">
+    <ng-content select="[body-card]"></ng-content>
+  </div>
+
+  <!-- footer -->
+  <div class="footer-card">
+    <ng-content select="[footer-card]"></ng-content>
+  </div>
+</div>
