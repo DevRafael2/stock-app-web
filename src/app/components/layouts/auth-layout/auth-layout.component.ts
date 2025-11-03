@@ -63,15 +63,6 @@ export class AuthLayoutComponent implements OnInit {
    */
   readonly headquarters = signal<OptionSelect[]>([])
 
-  /**
-   * Intentos de busqueda
-   */
-  private attemps : number = 0
-  /**
-   * limite de intentos
-   */
-  private limitAttemps : number = 15;
-
   readonly menu = signal<Menu[]>([
     {
       name: 'Productos',
@@ -93,19 +84,9 @@ export class AuthLayoutComponent implements OnInit {
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef),
-        switchMap((event) => {
-          this.attemps = 0;
-          return interval(500).pipe(
-            filter(() => {
-              this.setModuleActive(event);
-              this.attemps++;
-              return this.moduleActive() != null || this.attemps >= this.limitAttemps;
-            }),
-            take(1)
-          );
-        })
-      )
-      .subscribe();
+      ).subscribe(e => {
+        this.setModuleActive(e);
+      });
   }
 
   /**
